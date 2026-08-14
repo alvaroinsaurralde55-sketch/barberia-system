@@ -1,0 +1,25 @@
+{
+  "name": "barbersystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BarberSystem - Sistema de gestión para barberías",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run build -w shared && npm run dev:all",
+    "dev:all": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "test": "npm run test -w server"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.12"
+  }
+}
